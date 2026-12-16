@@ -1,0 +1,29 @@
+
+-- Student: Ishimwe Uwase Diane
+-- Student ID: 20252SEN154
+-- Group: I
+-- Project: CraftConnect Rwanda
+-- Function: Get product price
+
+CREATE OR REPLACE FUNCTION FN_GET_PRODUCT_PRICE (
+    P_PRODUCT_ID IN PRODUCT.PRODUCT_ID%TYPE
+)
+RETURN PRODUCT.PRICE%TYPE
+IS
+    V_PRICE PRODUCT.PRICE%TYPE;
+BEGIN
+    SELECT PRICE
+    INTO V_PRICE
+    FROM PRODUCT
+    WHERE PRODUCT_ID = P_PRODUCT_ID;
+
+    RETURN V_PRICE;
+
+EXCEPTION
+    WHEN NO_DATA_FOUND THEN
+        RAISE_APPLICATION_ERROR(-20022, 'Product does not exist.');
+
+    WHEN OTHERS THEN
+        RAISE_APPLICATION_ERROR(-20023, 'Unable to retrieve product price: ' || SQLERRM);
+END FN_GET_PRODUCT_PRICE;
+/
