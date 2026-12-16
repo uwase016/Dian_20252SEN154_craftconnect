@@ -1,0 +1,39 @@
+
+-- Student: Ishimwe Uwase Diane
+-- Student ID: 20252SEN154
+-- Group: I
+-- Project: CraftConnect Rwanda
+-- Function: Count customer orders
+
+CREATE OR REPLACE FUNCTION FN_CUSTOMER_ORDER_COUNT (
+    P_CUSTOMER_ID IN CUSTOMER.CUSTOMER_ID%TYPE
+)
+RETURN NUMBER
+IS
+    V_COUNT NUMBER;
+    V_EXISTS NUMBER;
+BEGIN
+    SELECT COUNT(*)
+    INTO V_EXISTS
+    FROM CUSTOMER
+    WHERE CUSTOMER_ID = P_CUSTOMER_ID;
+
+    IF V_EXISTS = 0 THEN
+        RAISE_APPLICATION_ERROR(-20024, 'Customer does not exist.');
+    END IF;
+
+    SELECT COUNT(*)
+    INTO V_COUNT
+    FROM ORDERS
+    WHERE CUSTOMER_ID = P_CUSTOMER_ID;
+
+    RETURN V_COUNT;
+
+EXCEPTION
+    WHEN OTHERS THEN
+        IF SQLCODE = -20024 THEN
+            RAISE;
+        END IF;
+        RAISE_APPLICATION_ERROR(-20025, 'Unable to count customer orders: ' || SQLERRM);
+END FN_CUSTOMER_ORDER_COUNT;
+/
