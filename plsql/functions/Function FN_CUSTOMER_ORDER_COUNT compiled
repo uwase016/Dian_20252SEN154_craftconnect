@@ -1,0 +1,39 @@
+
+-- Student: Ishimwe Uwase Diane
+-- Student ID: 20252SEN154
+-- Group: I
+-- Project: CraftConnect Rwanda
+-- Function: Get product sales
+
+CREATE OR REPLACE FUNCTION FN_GET_PRODUCT_SALES (
+    P_PRODUCT_ID IN PRODUCT.PRODUCT_ID%TYPE
+)
+RETURN NUMBER
+IS
+    V_TOTAL_SOLD NUMBER;
+    V_EXISTS NUMBER;
+BEGIN
+    SELECT COUNT(*)
+    INTO V_EXISTS
+    FROM PRODUCT
+    WHERE PRODUCT_ID = P_PRODUCT_ID;
+
+    IF V_EXISTS = 0 THEN
+        RAISE_APPLICATION_ERROR(-20026, 'Product does not exist.');
+    END IF;
+
+    SELECT NVL(SUM(QUANTITY), 0)
+    INTO V_TOTAL_SOLD
+    FROM ORDER_ITEMS
+    WHERE PRODUCT_ID = P_PRODUCT_ID;
+
+    RETURN V_TOTAL_SOLD;
+
+EXCEPTION
+    WHEN OTHERS THEN
+        IF SQLCODE = -20026 THEN
+            RAISE;
+        END IF;
+        RAISE_APPLICATION_ERROR(-20027, 'Unable to calculate product sales: ' || SQLERRM);
+END FN_GET_PRODUCT_SALES;
+/
