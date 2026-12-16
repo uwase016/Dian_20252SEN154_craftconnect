@@ -38,8 +38,25 @@ BEGIN
         'Package order total: ' || PKG_CRAFTCONNECT.GET_ORDER_TOTAL(1)
     );
 
+    DBMS_OUTPUT.PUT_LINE('TEST 7: PACKAGE PROCEDURE');
+
+    DECLARE
+        V_TOTAL ORDERS.TOTAL_AMOUNT%TYPE;
+    BEGIN
+        SAVEPOINT TEST_START;
+
+        PKG_CRAFTCONNECT.CALCULATE_ORDER_TOTAL(1, V_TOTAL);
+
+        DBMS_OUTPUT.PUT_LINE(
+            'Package procedure order total: ' || V_TOTAL
+        );
+
+        ROLLBACK TO TEST_START;
+    END;
+
 EXCEPTION
     WHEN OTHERS THEN
+        ROLLBACK;
         DBMS_OUTPUT.PUT_LINE('TEST ERROR: ' || SQLERRM);
 END;
 /
