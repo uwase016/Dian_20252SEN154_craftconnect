@@ -1,0 +1,14 @@
+
+-- Student: Ishimwe Uwase Diane
+-- Student ID: 20252SEN154
+-- Group: I
+-- Project: CraftConnect Rwanda
+-- Phase VI: Database Setup Check
+
+SELECT TABLE_NAME
+FROM USER_TABLES
+ORDER BY TABLE_NAME;
+
+SELECT TRIGGER_NAME, TABLE_NAME, STATUS
+FROM USER_TRIGGERS
+ORDER BY TABLE_NAME, TRIGGER_NAME;
