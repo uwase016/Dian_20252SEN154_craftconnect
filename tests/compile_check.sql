@@ -1,0 +1,39 @@
+
+-- Student: Ishimwe Uwase Diane
+-- Student ID: 20252SEN154
+-- Group: I
+-- Project: CraftConnect Rwanda
+-- Phase V: Compilation Verification
+
+SET SERVEROUTPUT ON;
+
+SELECT
+    OBJECT_NAME,
+    OBJECT_TYPE,
+    STATUS
+FROM USER_OBJECTS
+WHERE OBJECT_TYPE IN (
+    'PROCEDURE',
+    'FUNCTION',
+    'PACKAGE',
+    'PACKAGE BODY'
+)
+AND (
+    OBJECT_NAME LIKE 'PR_%'
+    OR OBJECT_NAME LIKE 'FN_%'
+    OR OBJECT_NAME = 'PKG_CRAFTCONNECT'
+)
+ORDER BY OBJECT_TYPE, OBJECT_NAME;
+
+-- Check compilation errors
+SELECT
+    NAME,
+    TYPE,
+    LINE,
+    POSITION,
+    TEXT
+FROM USER_ERRORS
+WHERE NAME LIKE 'PR_%'
+   OR NAME LIKE 'FN_%'
+   OR NAME = 'PKG_CRAFTCONNECT'
+ORDER BY NAME, SEQUENCE;
