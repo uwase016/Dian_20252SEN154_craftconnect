@@ -1,0 +1,41 @@
+
+-- Student: Ishimwe Uwase Diane
+-- Student ID: 20252SEN154
+-- Group: I
+-- Project: CraftConnect Rwanda
+-- Function: Check product stock
+
+CREATE OR REPLACE FUNCTION FN_CHECK_STOCK (
+    P_PRODUCT_ID IN PRODUCT.PRODUCT_ID%TYPE,
+    P_REQUIRED_QUANTITY IN NUMBER
+)
+RETURN NUMBER
+IS
+    V_STOCK PRODUCT.QUANTITY_IN_STOCK%TYPE;
+BEGIN
+    IF P_REQUIRED_QUANTITY <= 0 THEN
+        RAISE_APPLICATION_ERROR(-20019, 'Required quantity must be greater than zero.');
+    END IF;
+
+    SELECT QUANTITY_IN_STOCK
+    INTO V_STOCK
+    FROM PRODUCT
+    WHERE PRODUCT_ID = P_PRODUCT_ID;
+
+    IF V_STOCK >= P_REQUIRED_QUANTITY THEN
+        RETURN 1;
+    ELSE
+        RETURN 0;
+    END IF;
+
+EXCEPTION
+    WHEN NO_DATA_FOUND THEN
+        RAISE_APPLICATION_ERROR(-20020, 'Product does not exist.');
+
+    WHEN OTHERS THEN
+        IF SQLCODE IN (-20019, -20020) THEN
+            RAISE;
+        END IF;
+        RAISE_APPLICATION_ERROR(-20021, 'Stock check failed: ' || SQLERRM);
+END FN_CHECK_STOCK;
+/
