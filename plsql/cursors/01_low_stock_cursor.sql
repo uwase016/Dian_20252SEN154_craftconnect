@@ -1,0 +1,48 @@
+
+-- Student: Ishimwe Uwase Diane
+-- Student ID: 20252SEN154
+-- Group: I
+-- Project: CraftConnect Rwanda
+-- Phase V: Explicit Cursor and BULK COLLECT
+
+SET SERVEROUTPUT ON;
+
+DECLARE
+    CURSOR C_LOW_STOCK IS
+        SELECT PRODUCT_ID, PRODUCT_NAME, QUANTITY_IN_STOCK
+        FROM PRODUCT
+        WHERE QUANTITY_IN_STOCK <= 10
+        ORDER BY PRODUCT_ID;
+
+    TYPE T_PRODUCT_LIST IS TABLE OF C_LOW_STOCK%ROWTYPE;
+    V_PRODUCTS T_PRODUCT_LIST;
+BEGIN
+    OPEN C_LOW_STOCK;
+
+    FETCH C_LOW_STOCK
+    BULK COLLECT INTO V_PRODUCTS;
+
+    CLOSE C_LOW_STOCK;
+
+    DBMS_OUTPUT.PUT_LINE('LOW STOCK PRODUCTS:');
+
+    IF V_PRODUCTS.COUNT = 0 THEN
+        DBMS_OUTPUT.PUT_LINE('No low stock products found.');
+    ELSE
+        FOR I IN 1..V_PRODUCTS.COUNT LOOP
+            DBMS_OUTPUT.PUT_LINE(
+                'ID: ' || V_PRODUCTS(I).PRODUCT_ID ||
+                ' | Name: ' || V_PRODUCTS(I).PRODUCT_NAME ||
+                ' | Stock: ' || V_PRODUCTS(I).QUANTITY_IN_STOCK
+            );
+        END LOOP;
+    END IF;
+
+EXCEPTION
+    WHEN OTHERS THEN
+        IF C_LOW_STOCK%ISOPEN THEN
+            CLOSE C_LOW_STOCK;
+        END IF;
+        DBMS_OUTPUT.PUT_LINE('Error: ' || SQLERRM);
+END;
+/
