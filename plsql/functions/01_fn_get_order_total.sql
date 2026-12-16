@@ -1,0 +1,39 @@
+
+-- Student: Ishimwe Uwase Diane
+-- Student ID: 20252SEN154
+-- Group: I
+-- Project: CraftConnect Rwanda
+-- Function: Get order total
+
+CREATE OR REPLACE FUNCTION FN_GET_ORDER_TOTAL (
+    P_ORDER_ID IN ORDERS.ORDER_ID%TYPE
+)
+RETURN ORDERS.TOTAL_AMOUNT%TYPE
+IS
+    V_TOTAL ORDERS.TOTAL_AMOUNT%TYPE;
+    V_EXISTS NUMBER;
+BEGIN
+    SELECT COUNT(*)
+    INTO V_EXISTS
+    FROM ORDERS
+    WHERE ORDER_ID = P_ORDER_ID;
+
+    IF V_EXISTS = 0 THEN
+        RAISE_APPLICATION_ERROR(-20017, 'Order does not exist.');
+    END IF;
+
+    SELECT NVL(SUM(QUANTITY * UNIT_PRICE), 0)
+    INTO V_TOTAL
+    FROM ORDER_ITEMS
+    WHERE ORDER_ID = P_ORDER_ID;
+
+    RETURN V_TOTAL;
+
+EXCEPTION
+    WHEN OTHERS THEN
+        IF SQLCODE = -20017 THEN
+            RAISE;
+        END IF;
+        RAISE_APPLICATION_ERROR(-20018, 'Unable to calculate order total: ' || SQLERRM);
+END FN_GET_ORDER_TOTAL;
+/
