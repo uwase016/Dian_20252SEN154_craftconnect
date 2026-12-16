@@ -1,0 +1,85 @@
+
+-- Student: Ishimwe Uwase Diane
+-- Student ID: 20252SEN154
+-- Group: I
+-- Project: CraftConnect Rwanda
+-- Procedure: Add an item to an order
+
+CREATE OR REPLACE PROCEDURE PR_ADD_ORDER_ITEM (
+    P_ORDER_ID IN ORDERS.ORDER_ID%TYPE,
+    P_PRODUCT_ID IN PRODUCT.PRODUCT_ID%TYPE,
+    P_QUANTITY IN ORDER_ITEMS.QUANTITY%TYPE,
+    P_ORDER_ITEM_ID OUT ORDER_ITEMS.ORDER_ITEM_ID%TYPE
+)
+IS
+    V_ORDER_ID ORDERS.ORDER_ID%TYPE;
+    V_PRICE PRODUCT.PRICE%TYPE;
+    V_STOCK PRODUCT.QUANTITY_IN_STOCK%TYPE;
+
+    E_INVALID_QUANTITY EXCEPTION;
+    E_INSUFFICIENT_STOCK EXCEPTION;
+BEGIN
+    SAVEPOINT SP_ADD_ORDER_ITEM;
+
+    IF P_QUANTITY <= 0 THEN
+        RAISE E_INVALID_QUANTITY;
+    END IF;
+
+    -- Check that the order exists
+    SELECT ORDER_ID
+    INTO V_ORDER_ID
+    FROM ORDERS
+    WHERE ORDER_ID = P_ORDER_ID;
+
+    -- Get product price and available stock
+    SELECT PRICE, QUANTITY_IN_STOCK
+    INTO V_PRICE, V_STOCK
+    FROM PRODUCT
+    WHERE PRODUCT_ID = P_PRODUCT_ID;
+
+    -- Check stock availability
+    IF V_STOCK < P_QUANTITY THEN
+        RAISE E_INSUFFICIENT_STOCK;
+    END IF;
+
+    -- Insert the order item
+    INSERT INTO ORDER_ITEMS (
+        ORDER_ID,
+        PRODUCT_ID,
+        QUANTITY,
+        UNIT_PRICE
+    )
+    VALUES (
+        P_ORDER_ID,
+        P_PRODUCT_ID,
+        P_QUANTITY,
+        V_PRICE
+    )
+    RETURNING ORDER_ITEM_ID INTO P_ORDER_ITEM_ID;
+
+    -- Reduce product stock
+    UPDATE PRODUCT
+    SET QUANTITY_IN_STOCK = QUANTITY_IN_STOCK - P_QUANTITY
+    WHERE PRODUCT_ID = P_PRODUCT_ID;
+
+    DBMS_OUTPUT.PUT_LINE('Order item added successfully.');
+    DBMS_OUTPUT.PUT_LINE('Order item ID: ' || P_ORDER_ITEM_ID);
+
+EXCEPTION
+    WHEN E_INVALID_QUANTITY THEN
+        ROLLBACK TO SP_ADD_ORDER_ITEM;
+        RAISE_APPLICATION_ERROR(-20003, 'Quantity must be greater than zero.');
+
+    WHEN E_INSUFFICIENT_STOCK THEN
+        ROLLBACK TO SP_ADD_ORDER_ITEM;
+        RAISE_APPLICATION_ERROR(-20004, 'Insufficient product stock.');
+
+    WHEN NO_DATA_FOUND THEN
+        ROLLBACK TO SP_ADD_ORDER_ITEM;
+        RAISE_APPLICATION_ERROR(-20005, 'Order or product was not found.');
+
+    WHEN OTHERS THEN
+        ROLLBACK TO SP_ADD_ORDER_ITEM;
+        RAISE_APPLICATION_ERROR(-20006, 'Adding order item failed: ' || SQLERRM);
+END PR_ADD_ORDER_ITEM;
+/
