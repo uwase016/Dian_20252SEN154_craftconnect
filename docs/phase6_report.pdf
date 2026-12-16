@@ -1,0 +1,119 @@
+# CRAFTCONNECT RWANDA
+## Phase VI: Advanced Programming and Auditing
+
+**Student:** Ishimwe Uwase Diane  
+**Student ID:** 20252SEN154  
+**Group:** I  
+**Course:** Database Development with PL/SQL  
+**Database:** Oracle Database 21c XE  
+
+### 1. Introduction
+
+The purpose of Phase VI was to improve the security and auditing of the CraftConnect Rwanda database. The project uses PL/SQL functions and triggers to control database operations and record user activities.
+
+### 2. Holiday Table and Audit Log
+
+A `HOLIDAYS` table was created to store public holiday dates.
+
+The `AUDIT_LOG` table records:
+- Database username
+- Date and time of the action
+- Table name
+- Operation performed
+- Result (ALLOWED or DENIED)
+- Details of the attempt
+
+The audit records help track database activities, including denied operations.
+
+### 3. Weekday and Holiday Restrictions
+
+The function `FN_IS_DML_ALLOWED` checks the date of a database operation.
+
+It returns:
+- `0` when the operation is not allowed.
+- `1` when the operation is allowed.
+
+The function denies operations from Monday to Friday and denies operations on dates recorded in the `HOLIDAYS` table. Saturday and Sunday are allowed when they are not public holidays.
+
+The holiday test used 1 January 2027, which was recorded in the holiday table.
+
+**Note:** The current function checks whether the tested date exists in the holiday table. The upcoming-month dates must therefore be entered into that table separately.
+
+### 4. Triggers and Auditing
+
+Simple triggers and a compound trigger were created to enforce database restrictions.
+
+The triggers check database operations and prevent unauthorized changes. They also record attempts in the audit log.
+
+A compound trigger helps organize related trigger actions within one trigger structure and can avoid problems associated with handling shared information across separate trigger timing sections.
+
+The audit mechanism uses an autonomous transaction so that a denied attempt can remain recorded even when the original operation is rolled back.
+
+### 5. Testing and Results
+
+The following tests were performed:
+
+| Test | Actual result |
+|---|---|
+| Weekday INSERT | Denied |
+| Weekday UPDATE | Denied |
+| Weekday DELETE | Denied |
+| CUSTOMER UPDATE | Denied |
+| Weekend date test | Allowed (1) |
+| Public holiday test | Denied (0) |
+| SQL injection input validation | Invalid numeric input rejected |
+| Audit logging | Denied attempts recorded |
+
+The weekend test used 19 December 2026 and returned `1`.
+
+The holiday test used 1 January 2027 and returned `0`.
+
+The audit log contained denied attempts for PRODUCT INSERT, UPDATE and DELETE, and CUSTOMER UPDATE. The username recorded was `ISHIMWE_ADMIN`.
+
+### 6. SQL Trace and TKPROF Analysis
+
+Two SQL Trace sessions were performed and formatted using TKPROF.
+
+The results were:
+
+| Metric | Transaction 1 | Transaction 2 |
+|---|---:|---:|
+| Parse calls | 4 | 6 |
+| Execute calls | 5 | 7 |
+| Fetch calls | 2 | 1 |
+| CPU time | 0.06 sec | 0.04 sec |
+| Elapsed time | 0.05 sec | 0.06 sec |
+| Disk reads | 0 | 0 |
+| Consistent reads | 36 | 9 |
+
+Transaction 2 had fewer consistent reads and lower CPU time. Transaction 1 had slightly lower elapsed time.
+
+Both transactions completed quickly. These traces mainly captured audit queries and Oracle internal activity rather than isolated business-table transactions.
+
+### 7. Database Security and SQL Injection Protection
+
+Database security was checked using Oracle user and privilege views.
+
+The current database user was `ISHIMWE_ADMIN`. The account `CRAFT_ADMIN` was also inspected, but it had the `PDB_DBA` role, so it was not suitable for demonstrating a restricted-user test.
+
+An SQL injection input-validation test used the input `1 OR 1=1`. The numeric conversion rejected the input and displayed an invalid numeric input message.
+
+This demonstrates input validation. It does not replace parameterized SQL or prove that every possible SQL injection vulnerability has been eliminated.
+
+### 8. Insufficient Privileges Test
+
+The restricted-user test was not completed because no suitable restricted account was confirmed. The existing `CRAFT_ADMIN` account had the `PDB_DBA` role.
+
+Further testing with a dedicated restricted account is required to demonstrate that unauthorized users cannot modify project tables.
+
+### 9. Conclusion
+
+Phase VI implemented database auditing, weekday and holiday restrictions, PL/SQL triggers, SQL Trace and TKPROF analysis.
+
+The tests confirmed that weekday operations were denied, a weekend date was allowed, and a recorded public holiday was denied. Audit records also demonstrated that denied attempts were recorded.
+
+The project improved database monitoring and access control. Additional testing with a restricted database account and broader SQL injection tests would strengthen the security implementation.
+
+### 10. Feedback
+
+This phase helped me understand how PL/SQL functions and triggers can enforce database rules. I also learned how audit logs can record denied operations and how SQL Trace and TKPROF can be used to study database performance.
