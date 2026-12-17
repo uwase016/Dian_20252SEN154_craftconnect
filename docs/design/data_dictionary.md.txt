@@ -1,0 +1,117 @@
+# CraftConnect Rwanda – Data Dictionary
+
+This data dictionary describes the eight tables in the CraftConnect Rwanda database design. It is based on the project's `database/sql/create_tables.sql` script.
+
+## 1. ARTISAN
+
+**Purpose:** Stores information about artisans who create products.
+
+| Column | Key / rule | Meaning |
+|---|---|---|
+| artisan_id | Primary key | Unique identifier for each artisan. |
+| first_name | Required | Artisan's first name. |
+| last_name | Required | Artisan's last name. |
+| phone | Optional | Artisan's phone number. |
+| email | Optional | Artisan's email address. |
+| location | Optional | Artisan's location. |
+
+## 2. CATEGORY
+
+**Purpose:** Stores product categories.
+
+| Column | Key / rule | Meaning |
+|---|---|---|
+| category_id | Primary key | Unique identifier for each category. |
+| category_name | Required, unique | Name of the category. |
+| description | Optional | Description of the category. |
+
+## 3. PRODUCT
+
+**Purpose:** Stores products created by artisans and assigned to categories.
+
+| Column | Key / rule | Meaning |
+|---|---|---|
+| product_id | Primary key | Unique identifier for each product. |
+| artisan_id | Foreign key, required | Identifies the artisan who created the product. |
+| category_id | Foreign key, required | Identifies the product's category. |
+| product_name | Required | Name of the product. |
+| description | Optional | Description of the product. |
+| price | Required; must be zero or greater | Selling price of the product. |
+| quantity_in_stock | Required; defaults to zero; must be zero or greater | Current quantity available in stock. |
+| created_at | Defaults to the current date | Date the product record was created. |
+
+## 4. CUSTOMER
+
+**Purpose:** Stores customer contact and address information.
+
+| Column | Key / rule | Meaning |
+|---|---|---|
+| customer_id | Primary key | Unique identifier for each customer. |
+| first_name | Required | Customer's first name. |
+| last_name | Required | Customer's last name. |
+| phone | Optional | Customer's phone number. |
+| email | Optional | Customer's email address. |
+| address | Optional | Customer's delivery or contact address. |
+| created_at | Defaults to the current date | Date the customer record was created. |
+
+## 5. ORDERS
+
+**Purpose:** Stores orders placed by customers.
+
+| Column | Key / rule | Meaning |
+|---|---|---|
+| order_id | Primary key | Unique identifier for each order. |
+| customer_id | Foreign key, required | Identifies the customer who placed the order. |
+| order_date | Defaults to the current date | Date the order was created. |
+| status | Defaults to Pending | Current status of the order. |
+| total_amount | Required; defaults to zero; must be zero or greater | Total amount for the order. |
+
+## 6. ORDER_ITEMS
+
+**Purpose:** Stores the products and quantities included in each order.
+
+| Column | Key / rule | Meaning |
+|---|---|---|
+| order_item_id | Primary key | Unique identifier for each order item. |
+| order_id | Foreign key, required | Identifies the order containing this item. |
+| product_id | Foreign key, required | Identifies the product included in the order. |
+| quantity | Required; must be greater than zero | Number of units of the product ordered. |
+| unit_price | Required; must be zero or greater | Price of one unit at the time of the order. |
+
+## 7. PAYMENT
+
+**Purpose:** Stores payment information for orders.
+
+| Column | Key / rule | Meaning |
+|---|---|---|
+| payment_id | Primary key | Unique identifier for each payment. |
+| order_id | Foreign key, required | Identifies the order being paid for. |
+| payment_date | Defaults to the current date | Date the payment record was created. |
+| payment_method | Optional | Method used to make the payment. |
+| amount | Required; must be zero or greater | Amount paid or recorded. |
+| payment_status | Defaults to Pending | Current status of the payment. |
+
+## 8. STOCK_MOVEMENTS
+
+**Purpose:** Records stock entering or leaving the inventory.
+
+| Column | Key / rule | Meaning |
+|---|---|---|
+| movement_id | Primary key | Unique identifier for each stock movement. |
+| product_id | Foreign key, required | Identifies the product whose stock changed. |
+| movement_type | Required; allowed values are IN or OUT | Shows whether stock entered or left inventory. |
+| quantity | Required; must be greater than zero | Quantity involved in the stock movement. |
+| movement_date | Defaults to the current date | Date the stock movement was recorded. |
+| notes | Optional | Additional information about the movement. |
+
+## Relationships and cardinality
+
+- **ARTISAN to PRODUCT:** One artisan can create zero or many products. Each product is linked to exactly one artisan.
+- **CATEGORY to PRODUCT:** One category can contain zero or many products. Each product belongs to exactly one category.
+- **CUSTOMER to ORDERS:** One customer can place zero or many orders. Each order belongs to exactly one customer.
+- **ORDERS to ORDER_ITEMS:** One order can be linked to zero or many order items in the current database structure. Each order item belongs to exactly one order.
+- **PRODUCT to ORDER_ITEMS:** One product can appear in zero or many order items. Each order item refers to exactly one product.
+- **ORDERS to PAYMENT:** One order can have zero or many payment records. Each payment record belongs to exactly one order.
+- **PRODUCT to STOCK_MOVEMENTS:** One product can have zero or many stock movement records. Each stock movement refers to exactly one product.
+
+**Note:** The database script defines the primary keys, foreign keys, required fields, unique category name, default values, and check rules listed above. This document describes the current schema; it does not add new columns or tables.

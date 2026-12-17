@@ -1,0 +1,150 @@
+# Source-to-Target Field Mapping
+
+## 1. Orders Dataset
+
+**Source file:** `olist_orders_dataset.csv`
+
+**Target table:** `Orders`
+
+| Source column | Target table | Target column | Action |
+|---|---|---|---|
+| order_id | Orders | order_id | Kept |
+| customer_id | Orders | customer_id | Kept |
+| order_status | Orders | order_status | Kept |
+| order_purchase_timestamp | Orders | order_purchase_timestamp | Kept |
+| order_approved_at | Orders | order_approved_at | Kept |
+| order_delivered_carrier_date | Orders | order_delivered_carrier_date | Kept |
+| order_delivered_customer_date | Orders | order_delivered_customer_date | Kept |
+| order_estimated_delivery_date | Orders | order_estimated_delivery_date | Kept |
+
+**Explanation:** All eight columns from the original Orders dataset are kept in the Orders table. No columns are dropped.
+
+## 2. Order Items Dataset
+
+**Source file:** `olist_order_items_dataset.csv`
+
+**Target table:** `Order_Items`
+
+| Source column | Target table | Target column | Action |
+|---|---|---|---|
+| order_id | Order_Items | order_id | Kept |
+| order_item_id | Order_Items | order_item_id | Kept |
+| product_id | Order_Items | product_id | Kept |
+| seller_id | Order_Items | seller_id | Kept |
+| shipping_limit_date | Order_Items | shipping_limit_date | Kept |
+| price | Order_Items | price | Kept |
+| freight_value | Order_Items | freight_value | Kept |
+
+**Explanation:** All seven columns are kept in the Order_Items table. The combination of `order_id` and `order_item_id` identifies each order item.
+
+
+## 3. Customers Dataset
+
+**Source file:** `olist_customers_dataset.csv`
+
+**Target table:** `Customers`
+
+| Source column | Target table | Target column | Action |
+|---|---|---|---|
+| customer_id | Customers | customer_id | Kept |
+| customer_unique_id | Customers | customer_unique_id | Kept |
+| customer_zip_code_prefix | Customers | customer_zip_code_prefix | Kept |
+| customer_city | Customers | customer_city | Kept |
+| customer_state | Customers | customer_state | Kept |
+
+**Explanation:** All five columns are kept in the Customers table. The `customer_id` identifies each customer record.
+
+## 4. Products Dataset
+
+**Source file:** `olist_products_dataset.csv`
+
+**Target table:** `Products`
+
+| Source column | Target table | Target column | Action |
+|---|---|---|---|
+| product_id | Products | product_id | Kept |
+| product_category_name | Products | product_category_name | Kept |
+| product_name_lenght | Products | product_name_lenght | Kept |
+| product_description_lenght | Products | product_description_lenght | Kept |
+| product_photos_qty | Products | product_photos_qty | Kept |
+| product_weight_g | Products | product_weight_g | Kept |
+| product_length_cm | Products | product_length_cm | Kept |
+| product_height_cm | Products | product_height_cm | Kept |
+| product_width_cm | Products | product_width_cm | Kept |
+
+**Explanation:** All nine columns are kept in the Products table. The `product_id` identifies each product. The original column spellings `product_name_lenght` and `product_description_lenght` are preserved.
+
+## 5. Sellers Dataset
+
+**Source file:** `olist_sellers_dataset.csv`
+
+**Target table:** `Sellers`
+
+| Source column | Target table | Target column | Action |
+|---|---|---|---|
+| seller_id | Sellers | seller_id | Kept |
+| seller_zip_code_prefix | Sellers | seller_zip_code_prefix | Kept |
+| seller_city | Sellers | seller_city | Kept |
+| seller_state | Sellers | seller_state | Kept |
+
+**Explanation:** All four columns are kept in the Sellers table. The `seller_id` identifies each seller record.
+
+## 6. Payments Dataset
+
+**Source file:** `olist_order_payments_dataset.csv`
+
+**Target table:** `PAYMENT`
+
+| Source column | Target table | Target column | Action |
+|---|---|---|---|
+| order_id | PAYMENT | order_id | Kept |
+| payment_sequential | PAYMENT | payment_sequential | Kept |
+| payment_type | PAYMENT | payment_type | Kept |
+| payment_installments | PAYMENT | payment_installments | Kept |
+| payment_value | PAYMENT | payment_value | Kept |
+
+**Explanation:** The five payment fields are retained as payment information. The `order_id` connects the payment record to its related order.
+
+## 7. Reviews Dataset
+
+**Source file:** `olist_order_reviews_dataset.csv`  
+**Target table:** No direct matching table in the current CraftConnect structure.
+
+| Source column | Target table | Target column | Action |
+|---|---|---|---|
+| review_id | — | — | Not mapped |
+| order_id | — | — | Not mapped |
+| review_score | — | — | Not mapped |
+| review_comment_title | — | — | Not mapped |
+| review_comment_message | — | — | Not mapped |
+| review_creation_date | — | — | Not mapped |
+| review_answer_timestamp | — | — | Not mapped |
+
+**Explanation:** The current CraftConnect database structure does not include a review table. These fields are therefore not mapped to the existing tables. They may be considered for a future improvement to the system.
+
+## 8. Geolocation Dataset
+
+**Source file:** `olist_geolocation_dataset.csv`  
+**Target table:** No direct matching table in the current CraftConnect structure.
+
+| Source column | Target table | Target column | Action |
+|---|---|---|---|
+| geolocation_zip_code_prefix | — | — | Not mapped |
+| geolocation_lat | — | — | Not mapped |
+| geolocation_lng | — | — | Not mapped |
+| geolocation_city | — | — | Not mapped |
+| geolocation_state | — | — | Not mapped |
+
+**Explanation:** The current CraftConnect database does not have a dedicated geolocation table. These fields are not mapped to the existing tables. They could be considered for a future location or delivery-tracking feature.
+
+## 9. Product Category Translation Dataset
+
+**Source file:** `product_category_name_translation.csv`  
+**Target table:** PRODUCT
+
+| Source column | Target table | Target column | Action |
+|---|---|---|---|
+| product_category_name | PRODUCT | category_name | Kept |
+| product_category_name_english | — | — | Not mapped |
+
+**Explanation:** The original category name is retained as the product category. The English translation is not mapped because the current PRODUCT structure does not have a separate column for translated category names. It could be useful in a future multilingual feature.
