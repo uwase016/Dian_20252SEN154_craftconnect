@@ -1,0 +1,37 @@
+# CraftConnect Rwanda – Innovation
+
+## 1. Introduction
+CraftConnect Rwanda is an artisanal product and order management system designed to support local Rwandan artisans and their businesses.
+
+## 2. The Innovation
+The project combines Oracle Database and PL/SQL with an Oracle APEX web application interface.
+
+The system is designed to make it easier to manage:
+- Artisans
+- Handmade products
+- Customers
+- Orders
+- Product inventory
+- Stock movements
+
+## 3. Main Innovative Features
+- **Centralized management:** Keeps important business records organized.
+- **Inventory monitoring:** Helps track product stock and stock movements.
+- **Order management:** Supports recording and managing customer orders.
+- **Database automation:** Uses PL/SQL procedures, functions, packages and triggers.
+- **Audit monitoring:** Records database activities and restricted operations.
+- **Dashboard:** Presents an overview of the system and its management modules.
+
+## 4. Oracle APEX Application
+An Oracle APEX application was created with pages for Products, Artisans, Customers, Orders, Inventory and Dashboard.
+
+The current APEX application demonstrates the proposed user interface. It is not yet connected to the local Oracle 21c project database, and some dashboard figures are demonstration values.
+
+## 5. Future Improvements
+- Connect the APEX application to the main Oracle database.
+- Add live reports and charts.
+- Allow users to manage records through the application.
+- Improve access control and user authentication.
+
+## 6. Conclusion
+CraftConnect Rwanda provides a practical database solution for managing artisanal products and business activities. It combines database automation, auditing and a web application interface to support better business management.
