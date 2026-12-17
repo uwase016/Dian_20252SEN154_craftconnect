@@ -1,0 +1,39 @@
+
+-- CraftConnect Rwanda
+-- Phase III: Tablespace Creation
+-- Student: Ishimwe Uwase Diane
+-- Student ID: 20252SEN154
+-- Group: I
+-- Project: CraftConnect Rwanda
+
+-- Run inside the CraftConnect PDB as SYSDBA.
+
+ALTER SESSION SET CONTAINER = I_20252SEN154_ISHIMWE_CRAFT_DB;
+
+-- Create data tablespace
+CREATE TABLESPACE craftconnect_data
+DATAFILE 'C:\APP\Q.C\PRODUCT\21C\ORADATA\XE\I_20252SEN154_ISHIMWE_CRAFT_DB\craftconnect_data01.dbf'
+SIZE 100M
+AUTOEXTEND ON NEXT 10M MAXSIZE 1G;
+
+-- Create index tablespace
+CREATE TABLESPACE craftconnect_idx
+DATAFILE 'C:\APP\Q.C\PRODUCT\21C\ORADATA\XE\I_20252SEN154_ISHIMWE_CRAFT_DB\craftconnect_idx01.dbf'
+SIZE 50M
+AUTOEXTEND ON NEXT 10M MAXSIZE 500M;
+
+-- Create temporary tablespace
+CREATE TEMPORARY TABLESPACE craftconnect_temp
+TEMPFILE 'C:\APP\Q.C\PRODUCT\21C\ORADATA\XE\I_20252SEN154_ISHIMWE_CRAFT_DB\craftconnect_temp01.dbf'
+SIZE 50M
+AUTOEXTEND ON NEXT 10M MAXSIZE 500M;
+
+-- Set default tablespaces
+ALTER DATABASE DEFAULT TABLESPACE craftconnect_data;
+
+ALTER DATABASE DEFAULT TEMPORARY TABLESPACE craftconnect_temp;
+
+-- Set administrator quotas
+ALTER USER ishimwe_admin QUOTA UNLIMITED ON craftconnect_data;
+
+ALTER USER ishimwe_admin QUOTA UNLIMITED ON craftconnect_idx;

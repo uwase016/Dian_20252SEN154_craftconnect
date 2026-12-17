@@ -1,0 +1,49 @@
+-- CraftConnect Rwanda
+-- Phase IV: Index Creation
+-- Student: Ishimwe Uwase Diane
+-- Student ID: 20252SEN154
+-- Group: I
+
+-- Foreign key indexes
+CREATE INDEX idx_product_artisan
+ON PRODUCT(artisan_id)
+TABLESPACE CRAFTCONNECT_IDX;
+
+CREATE INDEX idx_product_category
+ON PRODUCT(category_id)
+TABLESPACE CRAFTCONNECT_IDX;
+
+CREATE INDEX idx_orders_customer
+ON ORDERS(customer_id)
+TABLESPACE CRAFTCONNECT_IDX;
+
+CREATE INDEX idx_orderitems_order
+ON ORDER_ITEMS(order_id)
+TABLESPACE CRAFTCONNECT_IDX;
+
+CREATE INDEX idx_orderitems_product
+ON ORDER_ITEMS(product_id)
+TABLESPACE CRAFTCONNECT_IDX;
+
+CREATE INDEX idx_payment_order
+ON PAYMENT(order_id)
+TABLESPACE CRAFTCONNECT_IDX;
+
+CREATE INDEX idx_stock_product
+ON STOCK_MOVEMENTS(product_id)
+TABLESPACE CRAFTCONNECT_IDX;
+
+-- Frequently searched column
+CREATE INDEX idx_orders_date
+ON ORDERS(order_date)
+TABLESPACE CRAFTCONNECT_IDX;
+
+-- Composite index
+CREATE INDEX idx_orderitems_order_product
+ON ORDER_ITEMS(order_id, product_id)
+TABLESPACE CRAFTCONNECT_IDX;
+
+-- Function-based index
+CREATE INDEX idx_customer_upper_name
+ON CUSTOMER(UPPER(last_name))
+TABLESPACE CRAFTCONNECT_IDX;

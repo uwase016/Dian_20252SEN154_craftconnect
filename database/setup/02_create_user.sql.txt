@@ -1,0 +1,22 @@
+
+-- CraftConnect Rwanda
+-- Phase III: Administrator User Creation
+-- Student: Ishimwe Uwase Diane
+-- Student ID: 20252SEN154
+-- Group: I
+-- Project: CraftConnect Rwanda
+
+-- Connect as SYSDBA before running this script.
+
+ALTER SESSION SET CONTAINER = I_20252SEN154_ISHIMWE_CRAFT_DB;
+
+CREATE USER ishimwe_admin
+IDENTIFIED BY Ishimwe2026;
+
+GRANT DBA TO ishimwe_admin;
+
+ALTER USER ishimwe_admin
+QUOTA UNLIMITED ON craftconnect_data;
+
+ALTER USER ishimwe_admin
+QUOTA UNLIMITED ON craftconnect_idx;

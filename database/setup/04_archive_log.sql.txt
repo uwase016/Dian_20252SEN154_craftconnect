@@ -1,0 +1,19 @@
+
+-- CraftConnect Rwanda
+-- Phase III: Archive Logging Configuration
+-- Student: Ishimwe Uwase Diane
+-- Student ID: 20252SEN154
+-- Group: I
+-- Project: CraftConnect Rwanda
+
+-- ARCHIVELOG is configured at the CDB level,
+-- not separately for each PDB.
+-- The current database mode is NOARCHIVELOG.
+-- This script documents the current mode.
+-- Enabling ARCHIVELOG requires restarting the CDB
+-- in MOUNT mode and changing its logging mode.
+
+SELECT NAME, LOG_MODE
+FROM V$DATABASE;
+
+-- Current result: XE - NOARCHIVELOG
